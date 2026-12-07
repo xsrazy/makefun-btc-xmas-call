@@ -74,6 +74,25 @@ the same unresolved fear without weighing the bounce. A was then
 revised into the final ENTRY below by adding the falsification sentence
 required by judging criterion 4 and tightening the wording, keeping the
 same call: $46,000-$52,000 at 55% confidence.
+
+Revision (7 Dec 2026, ~11:00 WIB): judging criterion 3 requires "one
+headline price for Christmas Day PLUS a range", and the entry as built
+gave only a range, with no single headline price. The call sentence was
+therefore changed to name one headline price, $49,000 (the midpoint of
+the $46,000-$52,000 range), while keeping the same range and 55%
+confidence. Nothing else in the argument or evidence changed. Final
+entry text (688 characters):
+"Bitcoin trades near $47,000 after a brutal week: down 21% in seven
+days and 48% year to date. It fell to $40,953 over the weekend, its
+lowest since January 2024, then rebounded 15% in two days. The trigger
+was fear that AI advances could break current encryption, a narrative
+shock, not proof of harm to Bitcoin's cryptography. The 24-hour range
+of $43,400-$47,495 shows buyers defending the lows, but the downtrend
+is not yet broken. Christmas Day 2026 call: $49,000, range
+$46,000-$52,000, confidence 55%. This assumes the AI fear stays a
+narrative and $40,953 holds; a break below that low, real evidence of
+broken cryptography, or accelerating ETF outflows would prove the call
+wrong."
 """
 
 import os
@@ -87,7 +106,7 @@ ENTRY = (
     "narrative shock, not proof of harm to Bitcoin's cryptography. The "
     "24-hour range of $43,400-$47,495 shows buyers defending the lows, "
     "but the downtrend is not yet broken. Christmas Day 2026 call: "
-    "$46,000-$52,000, confidence 55%. This assumes the AI fear stays a "
+    "$49,000, range $46,000-$52,000, confidence 55%. This assumes the AI fear stays a "
     "narrative and $40,953 holds; a break below that low, real evidence "
     "of broken cryptography, or accelerating ETF outflows would prove "
     "the call wrong."
@@ -104,6 +123,7 @@ def main():
     # The harness requires exactly one price call with a range plus a
     # confidence, and the judging criteria require a falsification
     # sentence naming what would prove the call wrong.
+    assert "$49,000, range $46,000-$52,000" in text, "entry must state one headline price plus the range"
     assert "$46,000-$52,000" in text, "entry must state the price call range"
     assert "confidence 55%" in text, "entry must state a confidence"
     assert "prove the call wrong" in text, "entry must name falsifying events"
